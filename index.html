@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171b20">
+<title>UnionMC — Built Together</title>
+<link rel="icon" href="assets/unionmc-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#">
+    <img src="assets/unionmc-icon.png" alt="UnionMC">
+    UNION<span>MC</span>
+  </a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#status">Status</a>
+    <a href="#store">Store</a>
+    <a href="#assistant">Union Bot</a>
+    <a href="#rules">Rules</a>
+    <a href="#" id="discord">Discord ↗</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-text">
+    <label>COMMUNITY-DRIVEN MINECRAFT</label>
+    <h1>BUILT<br><span>TOGETHER.</span></h1>
+    <p>A world shaped by its players. Make your mark, build something lasting, and find your place in UnionMC.</p>
+    <button id="join">COPY SERVER ADDRESS</button>
+    <a class="secondary" href="#about">EXPLORE UNIONMC →</a>
+    <p id="quickStatus">Live status not connected</p>
+  </div>
+  <div class="hero-image">
+    <img src="assets/unionmc-icon.png" alt="UnionMC emblem">
+  </div>
+</section>
+
+<section class="stats">
+  <div><small>NETWORK</small><strong id="network">UNKNOWN</strong></div>
+  <div><small>PLAYERS</small><strong id="players">-- / --</strong></div>
+  <div><small>VERSION</small><strong id="version">--</strong></div>
+  <div><small>PHILOSOPHY</small><strong>NO P2W</strong></div>
+</section>
+
+<section id="about" class="section">
+  <label>THE UNION EXPERIENCE</label>
+  <h2>MORE THAN <span>A SERVER.</span></h2>
+  <div class="cards">
+    <article><h3>MADE BY PLAYERS</h3><p>A community-first world shaped by player ideas, projects, and events.</p></article>
+    <article><h3>PLAY YOUR WAY</h3><p>Build, explore, farm, compete, and find your own path.</p></article>
+    <article><h3>FAIR PLAY</h3><p>Support should never mean buying an unfair advantage.</p></article>
+  </div>
+</section>
+
+<section id="status" class="section status">
+  <label>NETWORK MONITOR</label>
+  <h2>SERVER <span>STATUS.</span></h2>
+  <div class="status-card">
+    <h3 id="statusText">STATUS UNAVAILABLE</h3>
+    <p id="statusDetail">Status API not configured</p>
+    <p>Players: <strong id="statusPlayers">--</strong></p>
+    <p>Version: <strong id="statusVersion">--</strong></p>
+    <button id="refresh">REFRESH STATUS</button>
+  </div>
+</section>
+
+<section id="store" class="section">
+  <label>SUPPORT THE NETWORK</label>
+  <h2>THE UNION <span>STORE.</span></h2>
+  <div class="store-card">
+    <img src="assets/unionmc-icon.png" alt="">
+    <div><h3>COMING SOON</h3>
+    <p>Ranks, cosmetics, and supporter perks will appear here once the store is configured. No pay-to-win advantages.</p></div>
+  </div>
+</section>
+
+<section id="assistant" class="section">
+  <label>UNION BOT</label>
+  <h2>QUESTIONS? <span>ASK UNION.</span></h2>
+  <div class="chat">
+    <div id="messages">Welcome to UnionMC. The website assistant is being set up.</div>
+    <form id="chatForm">
+      <input id="question" maxlength="300" placeholder="Ask about UnionMC..." required>
+      <button>SEND</button>
+    </form>
+  </div>
+</section>
+
+<section id="rules" class="section">
+  <label>OUR COMMUNITY</label>
+  <h2>RESPECT THE <span>COMMUNITY.</span></h2>
+  <p>Play fair, respect other players, and help keep UnionMC welcoming.</p>
+</section>
+</main>
+
+<footer>UNIONMC — COMMUNITY-DRIVEN. BUILT TOGETHER.</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+  </html>
