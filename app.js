@@ -1,6 +1,8 @@
 const config = window.UNION_CONFIG;
 
-document.getElementById("join").onclick = async () => {
+const $ = id => document.getElementById(id);
+
+$("join").onclick = async () => {
   try {
     await navigator.clipboard.writeText(config.serverAddress);
     alert("Server address copied!");
@@ -9,56 +11,75 @@ document.getElementById("join").onclick = async () => {
   }
 };
 
-document.getElementById("discord").href =
-  config.discordInvite || "#";
+$("discord").href = config.discordInvite || "#";
 
 async function refreshStatus() {
   if (!config.statusApi) return;
 
+  $("statusText").textContent = "CHECKING...";
+  $("network").textContent = "CHECKING";
+
   try {
     const response = await fetch(config.statusApi);
+
+    if (!response.ok) {
+      throw new Error("API returned " + response.status);
+    }
+
     const data = await response.json();
 
-    document.getElementById("network").textContent =
-      data.online ? "ONLINE" : "OFFLINE";
+    const online = data.online === true;
+    const current = data.players?.online ?? 0;
+    const maximum = data.players?.max ?? 0;
 
-    document.getElementById("players").textContent =
-      `${data.playersOnline} / ${data.playersMax}`;
+    const version = data.version || "--";
 
-    document.getElementById("version").textContent =
-      data.version || "--";
+    const motd = Array.isArray(data.motd?.clean)
+      ? data.motd.clean.join(" ")
+      : data.motd?.clean || "No server description available";
 
-    document.getElementById("statusText").textContent =
-      data.online ? "SERVER ONLINE" : "SERVER OFFLINE";
+    $("network").textContent = online ? "ONLINE" : "OFFLINE";
+    $("players").textContent = `${current} / ${maximum}`;
+    $("version").textContent = version;
 
-    document.getElementById("statusDetail").textContent =
-      data.motd || "Status received";
+    $("statusText").textContent =
+      online ? "SERVER ONLINE" : "SERVER OFFLINE";
 
-    document.getElementById("statusPlayers").textContent =
-      `${data.playersOnline} / ${data.playersMax}`;
+    $("statusDetail").textContent = motd;
+    $("statusPlayers").textContent = `${current} / ${maximum}`;
+    $("statusVersion").textContent = version;
 
-    document.getElementById("statusVersion").textContent =
-      data.version || "--";
-  } catch {
-    document.getElementById("statusText").textContent =
-      "STATUS UNAVAILABLE";
+  } catch (error) {
+    console.error("UnionMC status error:", error);
+
+    $("network").textContent = "UNKNOWN";
+    $("players").textContent = "-- / --";
+    $("version").textContent = "--";
+
+    $("statusText").textContent = "STATUS UNAVAILABLE";
+    $("statusDetail").textContent = "Could not reach the status API.";
+    $("statusPlayers").textContent = "-- / --";
+    $("statusVersion").textContent = "--";
   }
 }
 
-document.getElementById("refresh").onclick = refreshStatus;
+$("refresh").onclick = refreshStatus;
+
 refreshStatus();
 setInterval(refreshStatus, 60000);
 
-document.getElementById("chatForm").onsubmit = async event => {
+$("chatForm").onsubmit = async event => {
   event.preventDefault();
 
-  const input = document.getElementById("question");
-  const messages = document.getElementById("messages");
+  const input = $("question");
+  const messages = $("messages");
   const question = input.value.trim();
 
   if (!question) return;
 
-  messages.innerHTML += `<p><strong>You:</strong> ${escapeHTML(question)}</p>`;
+  messages.innerHTML +=
+    `<p><strong>You:</strong> ${escapeHTML(question)}</p>`;
+
   input.value = "";
 
   if (!config.assistantApi) {
@@ -74,14 +95,20 @@ document.getElementById("chatForm").onsubmit = async event => {
       body: JSON.stringify({ message: question })
     });
 
+    if (!response.ok) throw new Error("Assistant API error");
+
     const data = await response.json();
 
     const reply = document.createElement("p");
-    reply.textContent = "Union: " + (data.reply || "No answer available.");
+    reply.textContent =
+      "Union: " + (data.reply || "No answer available.");
+
     messages.appendChild(reply);
+
   } catch {
-    messages.innerHTML +=
-      "<p><strong>Union:</strong> I'm temporarily unavailable.</p>";
+    const reply = document.createElement("p");
+    reply.textContent = "Union: I'm temporarily unavailable.";
+    messages.appendChild(reply);
   }
 };
 
